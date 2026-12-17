@@ -1,0 +1,35 @@
+
+const books = [
+    { id: 1, code: 'LIB-001', title: 'El jardín de las palabras', author: 'Elena Montes', category: 'Novela', price: 12.50, stock: 20, description: 'Una joven descubre secretos familiares entre las páginas de antiguos manuscritos.' },
+    { id: 2, code: 'LIB-002', title: 'Horizontes de cristal', author: 'Daniel Ríos', category: 'Ciencia ficción', price: 15.90, stock: 14, description: 'Una expedición espacial encuentra una civilización desconocida.' },
+    { id: 3, code: 'LIB-003', title: 'La última biblioteca', author: 'Clara Vega', category: 'Fantasía', price: 18.50, stock: 12, description: 'Una biblioteca protege los recuerdos de toda la humanidad.' },
+    { id: 4, code: 'LIB-004', title: 'Ecos del pasado', author: 'Martín Salazar', category: 'Historia', price: 14.90, stock: 18, description: 'Un recorrido por los acontecimientos que transformaron una antigua ciudad.' },
+    { id: 5, code: 'LIB-005', title: 'El silencio del bosque', author: 'Laura Medina', category: 'Misterio', price: 13.75, stock: 10, description: 'Una investigadora intenta resolver un enigma oculto entre las montañas.' },
+    { id: 6, code: 'LIB-006', title: 'Pequeños grandes cambios', author: 'Andrés Molina', category: 'Desarrollo personal', price: 11.99, stock: 25, description: 'Una reflexión sobre los hábitos cotidianos y el crecimiento personal.' },
+    { id: 7, code: 'LIB-007', title: 'La ciudad invisible', author: 'Lucía Campos', category: 'Fantasía', price: 16.50, stock: 16, description: 'Un viajero encuentra una ciudad que solamente aparece bajo la luz de la luna.' },
+    { id: 8, code: 'LIB-008', title: 'Antes del amanecer', author: 'Pablo Herrera', category: 'Romance', price: 12.90, stock: 21, description: 'Dos desconocidos encuentran una nueva oportunidad en una pequeña estación de tren.' },
+    { id: 9, code: 'LIB-009', title: 'Código estelar', author: 'Gabriel Torres', category: 'Ciencia ficción', price: 19.99, stock: 15, description: 'Un programador recibe un mensaje procedente de una galaxia distante.' },
+    { id: 10, code: 'LIB-010', title: 'La montaña eterna', author: 'Sofía Castillo', category: 'Aventura', price: 17.25, stock: 11, description: 'Un grupo de exploradores emprende una expedición hacia un valle desconocido.' },
+    { id: 11, code: 'LIB-011', title: 'Cartas al invierno', author: 'Valeria Luna', category: 'Romance', price: 10.50, stock: 20, description: 'Una colección de cartas revela una historia de amor olvidada.' },
+    { id: 12, code: 'LIB-012', title: 'El reloj de arena azul', author: 'Nicolás Reyes', category: 'Fantasía', price: 14.75, stock: 13, description: 'Un reloj antiguo permite explorar acontecimientos de otros tiempos.' },
+    { id: 13, code: 'LIB-013', title: 'Memorias de una ciudad', author: 'Isabel Cortés', category: 'Historia', price: 20.00, stock: 8, description: 'Relatos sobre la transformación cultural de una ciudad durante varias generaciones.' },
+    { id: 14, code: 'LIB-014', title: 'La habitación número nueve', author: 'Diego Morales', category: 'Misterio', price: 15.50, stock: 17, description: 'Un detective investiga una extraña desaparición en un antiguo hotel.' },
+    { id: 15, code: 'LIB-015', title: 'El arte de comenzar', author: 'Camila Flores', category: 'Desarrollo personal', price: 12.99, stock: 30, description: 'Ideas para afrontar nuevos proyectos y superar la incertidumbre.' },
+    { id: 16, code: 'LIB-016', title: 'Planeta de cenizas', author: 'Víctor León', category: 'Ciencia ficción', price: 21.50, stock: 9, description: 'Una colonia humana busca sobrevivir en un planeta desconocido.' },
+    { id: 17, code: 'LIB-017', title: 'Senderos de papel', author: 'Ana Cabrera', category: 'Novela', price: 13.20, stock: 19, description: 'Una escritora reconstruye su historia a través de diferentes viajes.' },
+    { id: 18, code: 'LIB-018', title: 'El guardián del océano', author: 'Javier Paredes', category: 'Aventura', price: 16.90, stock: 14, description: 'Una aventura marítima en busca de una isla legendaria.' },
+    { id: 19, code: 'LIB-019', title: 'Bajo las estrellas de octubre', author: 'Mariana Paz', category: 'Romance', price: 11.50, stock: 22, description: 'Dos amigos se reencuentran después de muchos años.' },
+    { id: 20, code: 'LIB-020', title: 'El mapa de los sueños', author: 'Alberto Silva', category: 'Fantasía', price: 18.99, stock: 12, description: 'Un mapa misterioso conduce hacia lugares que existen únicamente en los sueños.' },
+    { id: 21, code: 'LIB-021', title: 'Entre algoritmos', author: 'Samuel Ortega', category: 'Tecnología', price: 24.50, stock: 15, description: 'Una introducción al pensamiento computacional mediante ejemplos cotidianos.' },
+    { id: 22, code: 'LIB-022', title: 'Arquitectura del futuro', author: 'Paula Romero', category: 'Tecnología', price: 27.90, stock: 10, description: 'Una visión introductoria sobre sistemas distribuidos y nuevas tecnologías.' },
+    { id: 23, code: 'LIB-023', title: 'El secreto del faro', author: 'Emilio Vargas', category: 'Misterio', price: 14.50, stock: 18, description: 'Un antiguo faro esconde pistas sobre un acontecimiento olvidado.' },
+    { id: 24, code: 'LIB-024', title: 'Raíces de mi tierra', author: 'Teresa Hidalgo', category: 'Historia', price: 19.25, stock: 7, description: 'Historias sobre tradiciones y cambios culturales en comunidades andinas.' },
+    { id: 25, code: 'LIB-025', title: 'La brújula perdida', author: 'Fernando Arias', category: 'Aventura', price: 15.99, stock: 16, description: 'Un joven explorador intenta descifrar las pistas de una antigua brújula.' },
+    { id: 26, code: 'LIB-026', title: 'Un café en diciembre', author: 'Natalia Molina', category: 'Romance', price: 12.75, stock: 20, description: 'Un encuentro inesperado transforma la vida de dos personas.' },
+    { id: 27, code: 'LIB-027', title: 'Más allá del código', author: 'Ricardo Fuentes', category: 'Tecnología', price: 22.50, stock: 12, description: 'Reflexiones sobre calidad, diseño y mantenimiento del software.' },
+    { id: 28, code: 'LIB-028', title: 'El reino de la niebla', author: 'Andrea Cueva', category: 'Fantasía', price: 17.80, stock: 14, description: 'Una aprendiz de magia descubre el origen de un reino olvidado.' },
+    { id: 29, code: 'LIB-029', title: 'El poder de la constancia', author: 'Roberto Márquez', category: 'Desarrollo personal', price: 11.90, stock: 24, description: 'Estrategias para construir objetivos personales sostenibles.' },
+    { id: 30, code: 'LIB-030', title: 'Viajeros del mañana', author: 'Cristina Navarro', category: 'Ciencia ficción', price: 20.90, stock: 8, description: 'Un grupo de científicos explora las posibilidades de viajar a través del tiempo.' }
+];
+
+export default books;

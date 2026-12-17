@@ -1,0 +1,278 @@
+/* Configuración global de la aplicación */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Cabecera y navegación */
+
+header {
+    padding: 20px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.main-nav a.active {
+    font-weight: bold;
+    color: #24573e;
+}
+
+/* Pie de página */
+
+footer {
+    padding: 20px;
+    border-top: 1px solid #dddddd;
+}
+
+/* Página del catálogo */
+
+.catalogue-page {
+    padding: 20px;
+}
+
+/* Listado de libros */
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta individual */
+
+.book-card {
+    padding: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.book-card h2 {
+    font-size: 18px;
+}
+
+/* Buscador de libros */
+
+.search-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.search-bar label {
+    font-weight: bold;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.search-bar input:focus {
+    outline: 2px solid #24573e;
+    outline-offset: 2px;
+}
+
+/* Búsqueda sin resultados */
+
+.empty-results {
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Navegación desde las tarjetas */
+
+.book-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.book-card-link .book-card {
+    height: 100%;
+    transition: border-color 0.2s;
+}
+
+.book-card-link:hover .book-card {
+    border-color: #24573e;
+}
+
+.book-card-link span {
+    color: #24573e;
+    font-weight: bold;
+}
+
+/* Vista de detalle */
+
+.book-detail-page {
+    padding: 20px;
+}
+
+.book-detail {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* Botón principal */
+
+.primary-button {
+    background-color: #24573e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.primary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Carrito desplegable */
+
+.cart-drawer {
+    padding: 20px;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #dddddd;
+    animation: openCart 0.2s ease-out;
+}
+
+.cart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-item {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+@keyframes openCart {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-drawer {
+        animation: none;
+    }
+}
+
+/* Página de inicio de sesión */
+
+.login-page {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form label {
+    font-weight: bold;
+}
+
+.login-form input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.form-error {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Página del perfil */
+
+.profile-page {
+    padding: 20px;
+}
+
+.profile-card {
+    max-width: 750px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* Checkout */
+
+.checkout-page {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.checkout-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.order-summary {
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.order-summary-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Historial de pedidos */
+
+.order-history {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.order-history-item {
+    padding: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
