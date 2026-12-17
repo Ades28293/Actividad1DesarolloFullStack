@@ -9,9 +9,22 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 
-function HeaderWithCart() {
+function MainLayout() {
+
+    const { key } = useLocation();
 
     const [isCartOpen, setIsCartOpen] = useState(false);
+
+    const [locationKey, setLocationKey] = useState(key);
+
+    if (locationKey !== key) {
+        setLocationKey(key);
+        setIsCartOpen(false);
+    }
+
+    function openCart() {
+        setIsCartOpen(true);
+    }
 
     function toggleCart() {
         setIsCartOpen(
@@ -24,7 +37,7 @@ function HeaderWithCart() {
     }
 
     return (
-        <>
+        <div className="site-shell">
             <Header
                 isCartOpen={isCartOpen}
                 onToggleCart={toggleCart}
@@ -33,21 +46,9 @@ function HeaderWithCart() {
             {isCartOpen && (
                 <CartDrawer onClose={closeCart} />
             )}
-        </>
-    );
-}
-
-function MainLayout() {
-
-    const location = useLocation();
-
-    return (
-        <div className="site-shell">
-
-            <HeaderWithCart key={location.key} />
 
             <div className="site-content">
-                <Outlet />
+                <Outlet context={{ openCart }} />
             </div>
 
             <Footer />

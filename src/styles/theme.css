@@ -1757,3 +1757,35 @@ main.checkout-page {
     align-items: flex-start;
     gap: 8px;
 }
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(3px, 1vw, 8px);
+    margin-top: 2rem;
+    color: var(--color-primary);
+}
+
+.pagination button {
+    min-width: clamp(32px, 9vw, 44px);
+    min-height: 44px;
+    padding: 0 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pagination button[aria-current="page"],
+.pagination button:enabled:hover {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

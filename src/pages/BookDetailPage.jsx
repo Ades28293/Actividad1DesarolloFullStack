@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { Link, useParams } from "react-router-dom";
+import { Link, useOutletContext, useParams } from "react-router-dom";
 
 import { getBookById } from "../services/catalogueService";
 
@@ -11,6 +11,7 @@ import QuantitySelector from "../components/QuantitySelector";
 
 function BookDetailPage() {
 
+    const { openCart } = useOutletContext();
     const { bookId } = useParams();
 
     const {
@@ -48,10 +49,6 @@ function BookDetailPage() {
     const quantityInCart = cartItem
         ? cartItem.quantity
         : 0;
-
-    // Validar el límite de existencias
-    const stockLimitReached =
-        quantityInCart >= book.stock;
 
     return (
         <main className="book-detail-page">
@@ -131,17 +128,12 @@ function BookDetailPage() {
 
                         </div>
 
-                        {/* Botón para añadir una unidad */}
-
                         <button
                             type="button"
                             className="detail-add-button"
-                            onClick={() => addBook(book)}
-                            disabled={stockLimitReached}
+                            onClick={openCart}
                         >
-                            {stockLimitReached
-                                ? "Sin más unidades disponibles"
-                                : "Añadir al carrito"}
+                            Ver carrito
                         </button>
 
                     </div>
