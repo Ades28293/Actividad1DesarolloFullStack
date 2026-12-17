@@ -41,7 +41,7 @@ function QuantitySelector({
                 type="button"
                 className="quantity-button"
                 onClick={onIncrease}
-                disabled={quantity >= maxQuantity}
+                disabled={!onIncrease || quantity >= maxQuantity}
                 aria-label="Aumentar cantidad"
             >
                 +

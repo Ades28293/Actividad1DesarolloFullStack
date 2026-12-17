@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import BookList from '../components/BookList';
 import Pagination from '../components/Pagination';
@@ -12,14 +12,25 @@ const PAGE_SIZE = 20;
 
 function CataloguePage() {
 
-    // Estado del buscador
-    const [search, setSearch] = useState('');
-
-    const [page, setPage] = useState(1);
+    const [params, setParams] = useSearchParams();
+    const search = params.get('search') ?? '';
 
     function handleSearch(value) {
-        setSearch(value);
-        setPage(1);
+        const next = new URLSearchParams(params);
+        if (value) next.set('search', value);
+        else next.delete('search');
+        next.delete('page');
+        // Reemplazar la entrada evita un paso de historial por cada tecla.
+        setParams(next, { replace: true });
+    }
+
+    function handlePageChange(number) {
+        if (number === page) return;
+
+        const next = new URLSearchParams(params);
+        if (number === 1) next.delete('page');
+        else next.set('page', String(number));
+        setParams(next);
     }
 
     const query = search.trim().toLowerCase();
@@ -32,6 +43,14 @@ function CataloguePage() {
 
     const total = filteredBooks.length;
     const totalPages = Math.ceil(total / PAGE_SIZE);
+
+    // Validar sobre el total filtrado antes de calcular los índices.
+    const rawPage = params.get('page') ?? '1';
+    const requested = Number(rawPage);
+    const page = /^\d+$/.test(rawPage) && requested >= 1 && requested <= totalPages
+        ? requested
+        : 1;
+
     const start = (page - 1) * PAGE_SIZE;
     const end = Math.min(start + PAGE_SIZE, total);
     const visibleBooks = filteredBooks.slice(start, end);
@@ -59,7 +78,7 @@ function CataloguePage() {
             <Pagination
                 page={page}
                 totalPages={totalPages}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
             />
 
         </main>

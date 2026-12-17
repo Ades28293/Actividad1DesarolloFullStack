@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import BookCover from './BookCover';
 
 function BookCard({ book }) {
+    const { search } = useLocation();
 
     return (
         <article className="catalogue-card">
 
             <Link
                 to={`/books/${book.id}`}
+                state={{ catalogueSearch: search }}
                 className="catalogue-card-link"
             >
 

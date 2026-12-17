@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { Link, useOutletContext, useParams } from "react-router-dom";
+import { Link, useLocation, useOutletContext, useParams } from "react-router-dom";
 
 import { getBookById } from "../services/catalogueService";
 
@@ -12,6 +12,8 @@ import QuantitySelector from "../components/QuantitySelector";
 function BookDetailPage() {
 
     const { openCart } = useOutletContext();
+    const { state } = useLocation();
+    const catalogue = { pathname: "/books", search: state?.catalogueSearch ?? "" };
     const { bookId } = useParams();
 
     const {
@@ -32,7 +34,7 @@ function BookDetailPage() {
 
                 <p>El libro solicitado no existe.</p>
 
-                <Link to="/books">
+                <Link to={catalogue}>
                     Regresar al catálogo
                 </Link>
 
@@ -54,7 +56,7 @@ function BookDetailPage() {
         <main className="book-detail-page">
 
             <Link
-                to="/books"
+                to={catalogue}
                 className="back-link"
             >
                 ← Regresar al catálogo

@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import BookCover from "./BookCover";
 import QuantitySelector from "./QuantitySelector";
 
 function CartItem({
     item,
+    catalogueSearch,
     onRemove,
     onIncrease,
     onDecrease
@@ -40,6 +42,17 @@ function CartItem({
                     onDecrease={onDecrease}
                     label={`Cantidad de ${item.title}`}
                 />
+
+                {!onIncrease && (
+                    <Link
+                        className="back-link"
+                        to={`/books/${item.id}`}
+                        state={{ catalogueSearch }}
+                        aria-label={`Ver detalle de ${item.title} para añadir unidades`}
+                    >
+                        Ver detalle para añadir unidades
+                    </Link>
+                )}
 
                 {/* Subtotal del producto */}
 

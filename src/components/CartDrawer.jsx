@@ -4,12 +4,14 @@ import {
     useRef
 } from "react";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import CartContext from "../context/CartContext";
 import CartItem from "./CartItem";
 
-function CartDrawer({ onClose }) {
+function CartDrawer({ onClose, detailBookId }) {
+    const { search, state } = useLocation();
+    const catalogueSearch = state?.catalogueSearch ?? search;
 
     // Obtener el estado y las funciones del carrito
 
@@ -137,7 +139,10 @@ function CartDrawer({ onClose }) {
                                 key={item.id}
                                 item={item}
                                 onRemove={removeBook}
-                                onIncrease={() => addBook(item)}
+                                catalogueSearch={catalogueSearch}
+                                onIncrease={item.id === detailBookId
+                                    ? () => addBook(item)
+                                    : undefined}
                                 onDecrease={() => decreaseBook(item.id)}
                             />
 

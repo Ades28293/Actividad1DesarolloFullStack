@@ -10,7 +10,7 @@ import {
 import CartContext from '../context/CartContext';
 import AuthContext from '../context/AuthContext';
 
-function Header({ isCartOpen, onToggleCart }) {
+function Header({ canShowCart, isCartOpen, onToggleCart }) {
 
     const { cartCount } = useContext(CartContext);
 
@@ -67,19 +67,21 @@ function Header({ isCartOpen, onToggleCart }) {
                     </NavLink>
                 )}
 
-                <button
-                    type="button"
-                    className="cart-button"
-                    onClick={onToggleCart}
-                    aria-expanded={isCartOpen}
-                >
-                    Carrito
+                {canShowCart && (
+                    <button
+                        type="button"
+                        className="cart-button"
+                        onClick={onToggleCart}
+                        aria-expanded={isCartOpen}
+                    >
+                        Carrito
 
-                    <span className="cart-count">
-                        {cartCount}
-                    </span>
+                        <span className="cart-count">
+                            {cartCount}
+                        </span>
 
-                </button>
+                    </button>
+                )}
 
             </nav>
 

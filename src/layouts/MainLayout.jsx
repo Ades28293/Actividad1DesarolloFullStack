@@ -2,7 +2,8 @@ import { useState } from 'react';
 
 import {
     Outlet,
-    useLocation
+    useLocation,
+    useMatch
 } from 'react-router-dom';
 
 import Header from '../components/Header';
@@ -12,6 +13,9 @@ import CartDrawer from '../components/CartDrawer';
 function MainLayout() {
 
     const { key } = useLocation();
+    const catalogue = useMatch('/books');
+    const detail = useMatch('/books/:bookId');
+    const canShowCart = Boolean(catalogue || detail);
 
     const [isCartOpen, setIsCartOpen] = useState(false);
 
@@ -39,12 +43,16 @@ function MainLayout() {
     return (
         <div className="site-shell">
             <Header
+                canShowCart={canShowCart}
                 isCartOpen={isCartOpen}
                 onToggleCart={toggleCart}
             />
 
-            {isCartOpen && (
-                <CartDrawer onClose={closeCart} />
+            {canShowCart && isCartOpen && (
+                <CartDrawer
+                    onClose={closeCart}
+                    detailBookId={Number(detail?.params.bookId)}
+                />
             )}
 
             <div className="site-content">

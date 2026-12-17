@@ -14,6 +14,8 @@ import LoginPage from '../pages/LoginPage';
 import ProfilePage from '../pages/ProfilePage';
 import CheckoutPage from '../pages/CheckoutPage';
 
+import NotFoundPage from '../pages/NotFoundPage';
+
 import ProtectedRoute from './ProtectedRoute';
 
 function AppRouter() {
@@ -60,6 +62,8 @@ function AppRouter() {
                         />
 
                     </Route>
+
+                    <Route path="*" element={<NotFoundPage />} />
 
                 </Route>
 

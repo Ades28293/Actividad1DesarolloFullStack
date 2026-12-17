@@ -1789,3 +1789,15 @@ main.checkout-page {
     opacity: 0.5;
     cursor: default;
 }
+
+.not-found {
+    text-align: center;
+}
+
+.not-found nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 2rem;
+    margin-top: 2rem;
+}
