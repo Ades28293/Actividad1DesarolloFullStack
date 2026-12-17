@@ -1,13 +1,22 @@
-import { useContext, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import {
+    useContext,
+    useEffect,
+    useRef
+} from "react";
 
-import CartContext from '../context/CartContext';
-import CartItem from './CartItem';
+import { Link } from "react-router-dom";
+
+import CartContext from "../context/CartContext";
+import CartItem from "./CartItem";
 
 function CartDrawer({ onClose }) {
 
+    // Obtener el estado y las funciones del carrito
+
     const {
         cart,
+        addBook,
+        decreaseBook,
         removeBook,
         cartCount,
         cartTotal
@@ -24,7 +33,7 @@ function CartDrawer({ onClose }) {
 
         dialog.showModal();
 
-        document.body.style.overflow = 'hidden';
+        document.body.style.overflow = "hidden";
 
         return () => {
 
@@ -36,10 +45,14 @@ function CartDrawer({ onClose }) {
 
     }, []);
 
+    // Cerrar mediante la tecla Escape
+
     function handleCancel(event) {
         event.preventDefault();
         onClose();
     }
+
+    // Cerrar al pulsar fuera del panel
 
     function handleBackdropClick(event) {
 
@@ -72,6 +85,8 @@ function CartDrawer({ onClose }) {
 
             <div className="drawer-panel">
 
+                {/* Cabecera del carrito */}
+
                 <div className="drawer-heading">
 
                     <h2 id="cart-title">
@@ -88,6 +103,8 @@ function CartDrawer({ onClose }) {
                     </button>
 
                 </div>
+
+                {/* Productos del carrito */}
 
                 <div className="drawer-items">
 
@@ -120,12 +137,16 @@ function CartDrawer({ onClose }) {
                                 key={item.id}
                                 item={item}
                                 onRemove={removeBook}
+                                onIncrease={() => addBook(item)}
+                                onDecrease={() => decreaseBook(item.id)}
                             />
 
                         ))
                     )}
 
                 </div>
+
+                {/* Resumen de compra */}
 
                 {cart.length > 0 && (
 
